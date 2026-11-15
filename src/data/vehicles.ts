@@ -148,6 +148,12 @@ export const VEHICLE_DATABASE: VehicleMake[] = [
     type: 'Bike',
     models: [
       {
+        name: 'Duke 390 Gen 3',
+        type: 'Bike',
+        years: [2023, 2024, 2025],
+        variants: ['Standard'],
+      },
+      {
         name: 'Duke 390',
         type: 'Bike',
         years: [2021, 2022, 2023, 2024, 2025],
@@ -198,7 +204,7 @@ export const VEHICLE_DATABASE: VehicleMake[] = [
       {
         name: 'R 1250 GS',
         type: 'Bike',
-        years: [2020, 2021, 2022, 2023, 2024, 2025],
+        years: [2019, 2020, 2021, 2022, 2023, 2024, 2025],
         variants: ['Adventure Rallye', 'Triple Black', 'Standard'],
       },
       {

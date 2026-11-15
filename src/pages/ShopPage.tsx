@@ -384,9 +384,6 @@ export const ShopPage: React.FC = () => {
                   <span className="font-mono text-[11px] uppercase tracking-[0.4px] text-muted">
                     SHOWING {filteredProducts.length} DESIGNS
                   </span>
-                  <span className="font-mono text-[11px] text-muted hidden sm:inline">
-                    PUNE STUDIO HANDCRAFTED
-                  </span>
                 </div>
 
                 {filteredProducts.length > 0 ? (

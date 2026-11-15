@@ -777,7 +777,7 @@
     "shippingNotes": "Ships nationwide in reinforced rigid tube"
   },
   {
-    "id": 22,
+    "id": 23,
     "sku": "WNK-BIK-G310GS-MZB",
     "name": "Moza Blue BM Edition",
     "slug": "moza-blue-bm-edition-bmw-g310gs",
@@ -810,6 +810,339 @@
       "/assets/images/bmw/g310gs/bmw-g310gs-mozablue-02.png"
     ],
     "imageAlt": "BMW G 310 GS Moza Blue BM Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 23,
+    "sku": "WNK-BIK-R1250GS-ATG",
+    "name": "Atlas Gold Edition",
+    "slug": "atlas-gold-edition-bmw-r1250gs",
+    "vehicleType": "Bike",
+    "make": "BMW",
+    "model": "R 1250 GS",
+    "yearFrom": 2019,
+    "yearTo": 2021,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Atlas Gold / Compass Slate / Alpine White"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 7000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Precision-inspired contours with compass detailing.",
+    "description": "Precision-inspired contours with compass detailing. Engineered for the BMW R 1250 GS adventure boxer chassis with topographic cartography lines, gold navigational vectors, and high-durability cast vinyl.",
+    "kitContents": "Fuel tank side panels, beak livery wrap, front cowl graphics, rear flank decals, application squeegee",
+    "cardImage": "/assets/images/bmw/r1250gs/bmw-r1250gs-atlasgold-01.png",
+    "galleryImages": [
+      "/assets/images/bmw/r1250gs/bmw-r1250gs-atlasgold-01.png",
+      "/assets/images/bmw/r1250gs/bmw-r1250gs-atlasgold-02.png"
+    ],
+    "imageAlt": "BMW R 1250 GS Atlas Gold Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 24,
+    "sku": "WNK-BIK-R1250GS-HPM",
+    "name": "HP Motorsport Edition",
+    "slug": "hp-motorsport-edition-bmw-r1250gs",
+    "vehicleType": "Bike",
+    "make": "BMW",
+    "model": "R 1250 GS",
+    "yearFrom": 2019,
+    "yearTo": 2021,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "HP Racing Blue / Light White / Racing Red"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 7000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Motorsport graphics with bold racing stripes.",
+    "description": "Motorsport graphics with bold racing stripes. Iconic HP tricolour racing livery tailored specifically to accentuate the athletic contours and beak of the BMW R 1250 GS.",
+    "kitContents": "Beak tricolour stripes, tank shroud wraps, intake cowl livery, tail section decals, squeegee",
+    "cardImage": "/assets/images/bmw/r1250gs/bmw-r1250gs-hpmotorsport-01.png",
+    "galleryImages": [
+      "/assets/images/bmw/r1250gs/bmw-r1250gs-hpmotorsport-01.png",
+      "/assets/images/bmw/r1250gs/bmw-r1250gs-hpmotorsport-02.png"
+    ],
+    "imageAlt": "BMW R 1250 GS HP Motorsport Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 25,
+    "sku": "WNK-BIK-DUKE390-BDK",
+    "name": "Batman Dark Knight Edition",
+    "slug": "batman-dark-knight-edition-ktm-duke-390-gen-3",
+    "vehicleType": "Bike",
+    "make": "KTM",
+    "model": "Duke 390 Gen 3",
+    "yearFrom": 2023,
+    "yearTo": 2025,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Stealth Black / Wayne Tech Grey / Carbon Shadow"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 6000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Stealthy black-and-grey Wayne tech graphics for a dark, tactical look.",
+    "description": "Stealthy black-and-grey Wayne tech graphics for a dark, tactical look. Engineered for the sharp, aggressive angles of the KTM Duke 390 Gen 3 tank extensions and headlamp mask with durable cast vinyl.",
+    "kitContents": "Tank shroud graphics, front cowl mask, trellis accent decals, rear tail graphics, application squeegee",
+    "cardImage": "/assets/images/ktm/duke390gen3/ktm-duke390gen3-darkknight-01.png",
+    "galleryImages": [
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-darkknight-01.png",
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-darkknight-02.png"
+    ],
+    "imageAlt": "KTM Duke 390 Gen 3 Batman Dark Knight Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 26,
+    "sku": "WNK-BIK-DUKE390-BWK",
+    "name": "Batman White Knight Edition",
+    "slug": "batman-white-knight-edition-ktm-duke-390-gen-3",
+    "vehicleType": "Bike",
+    "make": "KTM",
+    "model": "Duke 390 Gen 3",
+    "yearFrom": 2023,
+    "yearTo": 2025,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "High-Contrast Arctic White / Obsidian Black"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 6000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "High-contrast white-and-black Wayne tech graphics for a sharp, tactical look.",
+    "description": "High-contrast white-and-black Wayne tech graphics for a sharp, tactical look. Crisp inverted tactical livery precision-cut to match the muscular fuel tank and predatory stance of the KTM Duke 390 Gen 3.",
+    "kitContents": "High-contrast tank shrouds, headlight mask, flank extensions, subframe livery, application squeegee",
+    "cardImage": "/assets/images/ktm/duke390gen3/ktm-duke390gen3-whiteknight-01.png",
+    "galleryImages": [
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-whiteknight-01.png",
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-whiteknight-02.png"
+    ],
+    "imageAlt": "KTM Duke 390 Gen 3 Batman White Knight Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 27,
+    "sku": "WNK-BIK-DUKE390-MGM",
+    "name": "Magma Dragon Edition",
+    "slug": "magma-dragon-edition-ktm-duke-390-gen-3",
+    "vehicleType": "Bike",
+    "make": "KTM",
+    "model": "Duke 390 Gen 3",
+    "yearFrom": 2023,
+    "yearTo": 2025,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Fiery Magma Orange / Dragon Ember / Charcoal"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 6000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Fiery dragon artwork with blazing orange accents for an aggressive street presence.",
+    "description": "Fiery dragon artwork with blazing orange accents for an aggressive street presence. Molten dragon scale graphics and flame vectors designed to complement the razor-sharp body panels of the KTM Duke 390 Gen 3.",
+    "kitContents": "Dragon scale tank shrouds, flame headlight cowl, flank panels, rear cowl graphics, squeegee",
+    "cardImage": "/assets/images/ktm/duke390gen3/ktm-duke390gen3-magmadragon-01.png",
+    "galleryImages": [
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-magmadragon-01.png",
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-magmadragon-02.png"
+    ],
+    "imageAlt": "KTM Duke 390 Gen 3 Magma Dragon Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 28,
+    "sku": "WNK-BIK-DUKE390-PNK",
+    "name": "Punk Edition",
+    "slug": "punk-edition-ktm-duke-390-gen-3",
+    "vehicleType": "Bike",
+    "make": "KTM",
+    "model": "Duke 390 Gen 3",
+    "yearFrom": 2023,
+    "yearTo": 2025,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Vibrant Purple / Neon Green / Electric Blue"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 6000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Vibrant purple, neon-green, and electric-blue graphics for a bold, edgy street look.",
+    "description": "Vibrant purple, neon-green, and electric-blue graphics for a bold, edgy street look. High-octane synthwave punk street aesthetic layered across the KTM Duke 390 Gen 3 fairing and tank surfaces.",
+    "kitContents": "Neon tank extension wraps, headlight mask, side aero shrouds, tail graphics, application squeegee",
+    "cardImage": "/assets/images/ktm/duke390gen3/ktm-duke390gen3-punk-01.png",
+    "galleryImages": [
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-punk-01.png",
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-punk-02.png"
+    ],
+    "imageAlt": "KTM Duke 390 Gen 3 Punk Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 29,
+    "sku": "WNK-BIK-DUKE390-RBT",
+    "name": "Redbull Thunder Edition",
+    "slug": "redbull-thunder-edition-ktm-duke-390-gen-3",
+    "vehicleType": "Bike",
+    "make": "KTM",
+    "model": "Duke 390 Gen 3",
+    "yearFrom": 2023,
+    "yearTo": 2025,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Charging Bull Navy / Electric Yellow / Lightning Red"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 6000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Charging bull graphics with electric lightning bolts for a high-energy motorsport look.",
+    "description": "Charging bull graphics with electric lightning bolts for a high-energy motorsport look. High-voltage race livery featuring dynamic lightning vectors and charging bull graphics contoured to the KTM Duke 390 Gen 3.",
+    "kitContents": "Lightning tank shrouds, front race mask, side flank decals, rear section livery, application squeegee",
+    "cardImage": "/assets/images/ktm/duke390gen3/ktm-duke390gen3-redbullthunder-01.png",
+    "galleryImages": [
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-redbullthunder-01.png",
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-redbullthunder-02.png"
+    ],
+    "imageAlt": "KTM Duke 390 Gen 3 Redbull Thunder Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 30,
+    "sku": "WNK-BIK-DUKE390-SHR",
+    "name": "Shredder Edition",
+    "slug": "shredder-edition-ktm-duke-390-gen-3",
+    "vehicleType": "Bike",
+    "make": "KTM",
+    "model": "Duke 390 Gen 3",
+    "yearFrom": 2023,
+    "yearTo": 2025,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Distressed Monochrome / Sharp Racing Orange Slashes"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 6000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Distressed monochrome graphics with sharp orange slashes for a raw, street-ready look.",
+    "description": "Distressed monochrome graphics with sharp orange slashes for a raw, street-ready look. Aggressive urban distressed pattern with high-voltage orange rip vectors engineered for the KTM Duke 390 Gen 3.",
+    "kitContents": "Shredder tank shrouds, front mask graphic, side panels, tail section decals, application squeegee",
+    "cardImage": "/assets/images/ktm/duke390gen3/ktm-duke390gen3-shredder-01.png",
+    "galleryImages": [
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-shredder-01.png",
+      "/assets/images/ktm/duke390gen3/ktm-duke390gen3-shredder-02.png"
+    ],
+    "imageAlt": "KTM Duke 390 Gen 3 Shredder Edition wrap",
+    "productionLeadDays": 3,
+    "shippingNotes": "Ships nationwide in reinforced rigid tube"
+  },
+  {
+    "id": 31,
+    "sku": "WNK-BIK-Z900-ROT",
+    "name": "Riot Edition",
+    "slug": "riot-edition-kawasaki-z900",
+    "vehicleType": "Bike",
+    "make": "Kawasaki",
+    "model": "Z900",
+    "yearFrom": 2024,
+    "yearTo": 2024,
+    "variant": "Standard",
+    "bodyStyle": "Motorcycle",
+    "coverageOptions": [
+      "Pre-cut wrap"
+    ],
+    "colourOptions": [
+      "Pop-Art Comic Multicolor / Rebel Ink / Cyan"
+    ],
+    "finishOptions": [
+      "Matte",
+      "Gloss"
+    ],
+    "priceInr": 8000,
+    "taxIncluded": true,
+    "availability": "None",
+    "shortDescription": "Pop-art comic graphics give the Kawasaki Z900 a bold, rebellious street look.",
+    "description": "Pop-art comic graphics give the Kawasaki Z900 a bold, rebellious street look. Half-tone comic book panels and high-impact streetfighter typography contoured to the muscular Sugomi tank and shroud panels of the Kawasaki Z900.",
+    "kitContents": "Pop-art tank shrouds, headlight mask, radiator side panels, tail race decals, application squeegee",
+    "cardImage": "/assets/images/kawasaki/kawasaki-z900-riot-01.png",
+    "galleryImages": [
+      "/assets/images/kawasaki/kawasaki-z900-riot-01.png",
+      "/assets/images/kawasaki/kawasaki-z900-riot-02.png"
+    ],
+    "imageAlt": "Kawasaki Z900 Riot Edition wrap",
     "productionLeadDays": 3,
     "shippingNotes": "Ships nationwide in reinforced rigid tube"
   }
