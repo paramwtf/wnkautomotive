@@ -867,7 +867,7 @@ export const PRODUCTS: Product[] = [
       "Matte",
       "Gloss"
     ],
-    "priceInr": 7000,
+    "priceInr": 11000,
     "taxIncluded": true,
     "availability": "None",
     "shortDescription": "Precision-inspired contours with compass detailing.",
@@ -904,7 +904,7 @@ export const PRODUCTS: Product[] = [
       "Matte",
       "Gloss"
     ],
-    "priceInr": 7000,
+    "priceInr": 11000,
     "taxIncluded": true,
     "availability": "None",
     "shortDescription": "Motorsport graphics with bold racing stripes.",

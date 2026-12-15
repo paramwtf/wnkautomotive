@@ -168,7 +168,7 @@ export const VEHICLE_DATABASE: VehicleMake[] = [
       {
         name: '390 Adventure',
         type: 'Bike',
-        years: [2020, 2021, 2022, 2023, 2024, 2025],
+        years: [2020, 2021, 2022, 2023, 2024, 2025, 2026],
         variants: ['X', 'R'],
       },
       {

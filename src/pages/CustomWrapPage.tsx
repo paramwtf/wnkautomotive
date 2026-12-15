@@ -1,5 +1,10 @@
 import React, { useState, useRef } from 'react';
 
+const STUDIO_EMAIL = 'wnkautomotive01@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
+const MAX_FILES = 3;
+const MAX_TOTAL_BYTES = 10 * 1024 * 1024; // 10 MB
+
 export const CustomWrapPage: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -8,24 +13,78 @@ export const CustomWrapPage: React.FC = () => {
   const [requestCallback, setRequestCallback] = useState(false);
   const [phone, setPhone] = useState('');
   const [files, setFiles] = useState<File[]>([]);
-  const [consent, setConsent] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submittedAttachmentCount, setSubmittedAttachmentCount] = useState(0);
+  const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const added = Array.from(e.target.files).slice(0, 3);
-      setFiles(added);
+    setErrorMsg('');
+    if (!e.target.files) return;
+
+    const selected = Array.from(e.target.files).slice(0, MAX_FILES);
+    const totalBytes = selected.reduce((sum, f) => sum + f.size, 0);
+
+    if (totalBytes > MAX_TOTAL_BYTES) {
+      setErrorMsg('Attached files exceed the 10 MB total limit. Please choose smaller files.');
+      e.target.value = '';
+      return;
     }
+
+    setFiles(selected);
   };
 
   const removeFile = (index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildWhatsAppUrl = () => {
+    const textLines = [
+      `*CUSTOM WRAP INQUIRY — WNK AUTOMOTIVE*`,
+      `---------------------------------------`,
+      `*Name:* ${fullName.trim()}`,
+      `*Email:* ${email.trim()}`,
+      `*Vehicle:* ${vehicle.trim()}`,
+      phone.trim()
+        ? `*Phone / Callback:* ${phone.trim()}`
+        : `*Callback:* ${requestCallback ? 'Requested' : 'Not requested'}`,
+      `---------------------------------------`,
+      `*Creative Direction:*`,
+      `${description.trim()}`,
+      `---------------------------------------`,
+      files.length > 0
+        ? `*Attachments emailed to ${STUDIO_EMAIL}:* ${files.map((f) => f.name).join(', ')}`
+        : `*Attachments:* None`,
+      `_Sent from wnkautomotive.com custom studio_`,
+    ];
+    return `https://wa.me/919284247387?text=${encodeURIComponent(textLines.join('\n'))}`;
+  };
+
+  const buildMailtoUrl = () => {
+    const subject = `Custom Wrap Inquiry — ${vehicle.trim()} (${fullName.trim()})`;
+    const bodyLines = [
+      `Name: ${fullName.trim()}`,
+      `Email: ${email.trim()}`,
+      `Vehicle: ${vehicle.trim()}`,
+      `Callback Requested: ${requestCallback ? 'Yes' : 'No'}`,
+      `Phone: ${phone.trim() || 'Not provided'}`,
+      '',
+      'Creative Direction:',
+      description.trim(),
+      ...(files.length > 0
+        ? ['', `Selected Reference Files (please attach if sending manually): ${files.map((f) => f.name).join(', ')}`]
+        : []),
+    ];
+    return `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -34,29 +93,69 @@ export const CustomWrapPage: React.FC = () => {
       return;
     }
 
-    // Build WhatsApp Message for WNK Automotive
-    const textLines = [
-      `*CUSTOM WRAP INQUIRY — WNK AUTOMOTIVE*`,
-      `---------------------------------------`,
-      `*Name:* ${fullName}`,
-      `*Email:* ${email}`,
-      `*Vehicle:* ${vehicle}`,
-      phone ? `*Phone / Callback:* ${phone}` : `*Callback:* ${requestCallback ? 'Requested' : 'Not requested'}`,
-      `---------------------------------------`,
-      `*Creative Direction:*`,
-      `${description}`,
-      `---------------------------------------`,
-      files.length > 0
-        ? `*Attachments:* ${files.map((f) => f.name).join(', ')}`
-        : `*Attachments:* Will share reference images on WhatsApp`,
-      `_Sent from wnkautomotive.com custom studio_`,
-    ];
+    const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > MAX_TOTAL_BYTES) {
+      setErrorMsg('Attached files exceed the 10 MB total limit.');
+      return;
+    }
 
-    const message = textLines.join('\n');
-    const waUrl = `https://wa.me/919284247387?text=${encodeURIComponent(message)}`;
+    setIsSubmitting(true);
 
-    window.open(waUrl, '_blank');
-    setSubmitted(true);
+    try {
+      const formData = new FormData();
+      formData.append('name', fullName.trim());
+      formData.append('email', email.trim());
+      formData.append('_replyto', email.trim());
+      formData.append('_subject', `Custom Wrap Inquiry — ${vehicle.trim()} (${fullName.trim()})`);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+      formData.append('vehicle', vehicle.trim());
+      formData.append('callback_requested', requestCallback ? 'Yes' : 'No');
+      formData.append('phone', phone.trim() || 'Not provided');
+      formData.append('creative_direction', description.trim());
+
+      files.forEach((file, idx) => {
+        formData.append(`attachment_${idx + 1}`, file, file.name);
+      });
+
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess =
+        response.ok &&
+        (data.success === true || data.success === 'true' || Object.keys(data).length === 0);
+
+      if (!isSuccess) {
+        throw new Error(data.message || 'Unable to send custom wrap email right now.');
+      }
+
+      setSubmittedWhatsAppUrl(buildWhatsAppUrl());
+      setSubmittedAttachmentCount(files.length);
+      setSubmitted(true);
+      setFullName('');
+      setEmail('');
+      setVehicle('');
+      setDescription('');
+      setRequestCallback(false);
+      setPhone('');
+      setFiles([]);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to send custom wrap request.';
+      setErrorMsg(
+        `${msg} You can also email your files directly to ${STUDIO_EMAIL} or message us on WhatsApp.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -113,6 +212,19 @@ export const CustomWrapPage: React.FC = () => {
                 </div>
               </div>
 
+              {/* Direct Studio Contact */}
+              <div className="pt-4 pb-4 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.4px] text-muted">
+                  CUSTOM STUDIO EMAIL
+                </span>
+                <a
+                  href={`mailto:${STUDIO_EMAIL}`}
+                  className="font-mono text-[12px] sm:text-[13px] text-ink hover:underline"
+                >
+                  {STUDIO_EMAIL}
+                </a>
+              </div>
+
               {/* Bottom Note */}
               <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.4px] text-muted block pt-4 border-t border-line">
                 DESIGN CONCEPT SHOWN / FINAL FITMENT CONFIRMED WITH WNK
@@ -123,7 +235,7 @@ export const CustomWrapPage: React.FC = () => {
           {/* Right Column: Custom Intake Form (media_1794050278982_79c6a228.jpg) */}
           <div className="lg:col-span-6 bg-white border border-[#cecece] p-6 sm:p-10 shadow-xs">
             <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.4px] text-muted block mb-2">
-              START A CONVERSATION
+              START A CONVERSATION · {STUDIO_EMAIL.toUpperCase()}
             </span>
             <h2 className="font-sans font-medium text-[28px] sm:text-[34px] text-ink leading-tight mb-8">
               Tell us your idea<span className="text-[#e61919]">.</span>
@@ -135,35 +247,55 @@ export const CustomWrapPage: React.FC = () => {
                   ✓
                 </div>
                 <h3 className="font-sans font-medium text-[20px] text-ink">
-                  Inquiry Prepared & Forwarded!
+                  Request Sent to {STUDIO_EMAIL}
                 </h3>
                 <p className="font-sans text-[14px] text-secondary leading-relaxed">
-                  Your project details have been organized. Sahil and the WNK Automotive design team will connect with you directly on WhatsApp / phone.
+                  Your vehicle details{submittedAttachmentCount > 0 ? ` and ${submittedAttachmentCount} attached file${submittedAttachmentCount > 1 ? 's' : ''}` : ''} have been emailed directly to{' '}
+                  <a href={`mailto:${STUDIO_EMAIL}`} className="text-ink underline">
+                    {STUDIO_EMAIL}
+                  </a>
+                  . The WNK Automotive design team will get back to you shortly.
                 </p>
                 <div className="pt-4 flex flex-col gap-2">
                   <a
-                    href="https://wa.me/919284247387"
+                    href={submittedWhatsAppUrl || 'https://wa.me/919284247387'}
                     target="_blank"
                     rel="noreferrer"
                     className="h-[48px] px-6 bg-[#010101] text-white font-sans text-[14px] font-medium flex items-center justify-center gap-2 hover:bg-charcoal transition-colors"
                   >
-                    <span>Open WhatsApp Chat Directly</span>
+                    <span>Also follow up on WhatsApp</span>
                     <span className="font-mono">↗</span>
                   </a>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="text-[13px] font-sans text-muted hover:text-ink underline mt-2"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setErrorMsg('');
+                    }}
+                    className="text-[13px] font-sans text-muted hover:text-ink underline mt-2 cursor-pointer"
                   >
                     Submit another custom commission
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} encType="multipart/form-data" className="space-y-6">
                 {errorMsg && (
-                  <div className="p-3 bg-red/10 border border-red/20 text-red text-[13px] font-sans">
-                    {errorMsg}
+                  <div className="p-4 bg-red/10 border border-red/20 text-red text-[13px] font-sans space-y-2">
+                    <p>{errorMsg}</p>
+                    <div className="flex flex-wrap gap-3 pt-1 font-mono text-[11px]">
+                      <a href={buildMailtoUrl()} className="underline text-ink">
+                        Open Email App ({STUDIO_EMAIL}) ↗
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl()}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline text-ink"
+                      >
+                        Send via WhatsApp ↗
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -320,10 +452,11 @@ export const CustomWrapPage: React.FC = () => {
                 {/* 7. Submit Button */}
                 <button
                   type="submit"
-                  className="w-full h-[52px] bg-[#010101] text-white font-sans text-[14px] font-medium hover:bg-charcoal transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
+                  disabled={isSubmitting}
+                  className="w-full h-[52px] bg-[#010101] text-white font-sans text-[14px] font-medium hover:bg-charcoal transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <span>Submit Custom Wrap Request</span>
-                  <span className="font-mono">→</span>
+                  <span>{isSubmitting ? 'Sending request & attachments...' : 'Submit Custom Wrap Request'}</span>
+                  <span className="font-mono">{isSubmitting ? '···' : '→'}</span>
                 </button>
               </form>
             )}
